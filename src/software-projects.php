@@ -30,10 +30,10 @@ return [
     [
         'image' => 'rest.webp',
         'name' => 'ReShade Effect Shader Toggler Enhanced',
-        'tools' => ['C++', 'Direct3D 11', 'Vulkan', 'ReShade API'],
+        'tools' => ['C++', 'Direct3D 9–12', 'Vulkan', 'ReShade API'],
         'caption' => 'Choose where ReShade effects run in a game’s rendering pipeline, including games that use DLSS.',
         'alt' => 'REST Enhanced artwork showing the layers of a rendering pipeline',
-        'detail' => 'An extensively developed version of REST for ReShade 6.8+, with fine-grained rendering-pipeline injection across Direct3D 11 and Vulkan, including upscaled paths such as DLSS.',
+        'detail' => 'A ReShade 6.8+ add-on for Direct3D 9–12 and Vulkan. Find and group shaders, apply effects before the HUD is drawn, or hide it for screenshots.',
         'url' => 'https://github.com/Pav-Osmolski/ReshadeEffectShaderToggler',
     ],
     /*
