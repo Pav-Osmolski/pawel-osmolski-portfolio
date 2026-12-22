@@ -4,7 +4,7 @@ return [
         "image" => "superior.webp",
         "name" => "Superior School of Real Estate",
         "role" => "Front-end development · Colibri Group",
-        "tools" => ["WordPress", "PHP", "JavaScript", "Sass", "Gulp"],
+        "tools" => ["WordPress", "PHP", "JavaScript", "React.js", "Gutenberg", "ACF", "Sass", "Webpack"],
         "detail" => "Students can browse real estate courses in the Carolinas, check availability and join a waiting list.",
         "alt" => "Course finder on the Superior School of Real Estate homepage",
         "url" => "https://www.superiorschoolnc.com/",
