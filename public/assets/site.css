@@ -377,6 +377,23 @@ nav a,.header-contact {
   font-size:.75rem;
   margin:0 0 4px;
 }
+.project-tools {
+  display:flex;
+  flex-wrap:wrap;
+  gap:5px;
+  padding:0;
+  margin:10px 0;
+  list-style:none;
+  font-size:.75rem;
+  line-height:1.5;
+  color:var(--muted);
+}
+.project-tools li {
+  padding:2px 8px;
+  border:1px solid var(--line);
+  border-radius:4px;
+  background:var(--panel);
+}
 .press-link {
   display:block;
   margin-top:24px;
@@ -440,9 +457,11 @@ nav a,.header-contact {
   border:1px solid var(--line);
   background:var(--bg);
   color:var(--text);
-  padding:20px;
   max-width:min(1100px,95vw);
   max-height:92vh;
+  max-height:92dvh;
+  padding:clamp(12px, 2vw, 20px);
+  overscroll-behavior:contain;
 }
 .lightbox::backdrop {
   background:rgba(0,0,0,.85);
@@ -458,9 +477,25 @@ nav a,.header-contact {
   padding:8px 16px;
 }
 .lightbox img {
-  max-height:70vh;
+  max-height:clamp(150px, 92vh - 14rem, 70vh);
+  max-height:clamp(150px, 92dvh - 14rem, 70dvh);
   object-fit:contain;
   margin:auto;
+}
+.lightbox__content > a {
+  display:block;
+  text-decoration:none;
+  transition:color .2s ease;
+}
+.lightbox__content > a strong::after {
+  content:" ↗" / "";
+  color:var(--accent);
+}
+.lightbox strong {
+  font-weight:600;
+}
+.lightbox .project-tools {
+  margin-bottom:0;
 }
 .lightbox p {
   font-size:.8rem;
@@ -671,8 +706,7 @@ details p {
   margin-top: 10px;
 }
 
-.project__caption h3 a,
-.lightbox p a {
+.project__caption h3 a {
   text-decoration: none;
 }
 

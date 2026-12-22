@@ -25,30 +25,13 @@ $softwareProjects = require dirname(__DIR__) . '/src/software-projects.php';
 <div class="section-heading"><span class="section-number">02 / WEB DEVELOPMENT</span><h2 id="web-title">Thoughtful design.<br>Careful development.</h2></div>
 <div class="work-grid web-intro"><p class="lead">I build websites with the same care I bring to music: a clear structure, attention to detail, and a feel for how everything fits together.</p><div class="prose"><p>My full-stack experience spans JavaScript, React.js and Vue.js, alongside PHP, Laravel and custom WordPress development. I work with design and development teams to build e-commerce platforms, business websites and education services.</p><p>I’ve worked on more than 100 websites across sectors including finance, law, energy, property and transport, with teams in the UK, US and Asia.</p><a class="text-link" href="https://www.linkedin.com/in/pawel-osmolski/">Experience & project history ↗</a></div></div>
 <p class="eyebrow archive-label">From the project archive</p>
-<div class="projects">
-<?php foreach ($projects as $project): ?>
-<article class="project"><a class="project__image" data-lightbox href="<?= e(asset('images/' . $project['image'])) ?>" aria-label="View <?= e($project['name']) ?> image"><img src="<?= e(asset('images/' . $project['image'])) ?>" alt="<?= e($project['name']) ?> — <?= e($project['detail']) ?>" loading="lazy" width="600" height="360"><span aria-hidden="true">↗</span></a><div class="project__caption"><h3><?php if (!empty($project['url'])): ?><a href="<?= e($project['url']) ?>"><?= e($project['name']) ?></a><?php else: ?><?= e($project['name']) ?><?php endif; ?></h3><p><?= e($project['role']) ?></p><p><?= e($project['detail']) ?></p></div></article>
-<?php endforeach; ?>
-</div></section>
+<?php project_grid($projects); ?>
+</section>
 <section id="software" class="work-section wrap" aria-labelledby="software-title">
 <div class="section-heading"><span class="section-number">03 / SOFTWARE</span><h2 id="software-title">Useful tools.<br>Open possibilities.</h2></div>
 <div class="work-grid web-intro"><p class="lead">Outside web development, I build and maintain open-source software for developers, music listeners and game modders.</p><div class="prose"><p>I enjoy taking complicated systems apart, understanding how they work, and making them cleaner, faster and easier to use. These projects bring together developer tooling, audio interfaces, graphics and data processing.</p><a class="text-link" href="https://github.com/Pav-Osmolski">More on GitHub ↗</a></div></div>
-<div class="projects">
-<?php foreach ($softwareProjects as $project): ?>
-<article class="project">
-    <a class="project__image project__image--software" data-lightbox href="<?= e(asset('images/' . $project['image'])) ?>" aria-label="View <?= e($project['name']) ?> image">
-        <img src="<?= e(asset('images/' . $project['image'])) ?>" alt="<?= e($project['name']) ?> project preview" loading="lazy" width="1774" height="887">
-        <span aria-hidden="true">↗</span>
-    </a>
-    <div class="project__caption">
-        <h3><a href="<?= e($project['url']) ?>"><?= e($project['name']) ?></a></h3>
-        <p><?= e($project['role']) ?></p>
-        <p><?= e($project['detail']) ?></p>
-        <a class="text-link" href="<?= e($project['url']) ?>">View project on GitHub ↗</a>
-    </div>
-</article>
-<?php endforeach; ?>
-</div></section>
+<?php project_grid($softwareProjects, software: true); ?>
+</section>
 <section id="sound-design" class="work-section wrap" aria-labelledby="sound-title">
 <div class="section-heading"><span class="section-number">04 / SOUND DESIGN</span><h2 id="sound-title">Sound that serves<br>the story.</h2></div>
 <div class="work-grid">

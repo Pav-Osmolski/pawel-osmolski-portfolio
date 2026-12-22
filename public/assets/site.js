@@ -25,20 +25,26 @@ if (dialog && typeof dialog.showModal === 'function') {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       trigger = link;
-      const image = dialog.querySelector('img');
-      const caption = link.querySelector('img')?.alt || link.textContent.trim();
+      const project = link.closest('.project');
+      const title = project?.querySelector('h3');
+      const destination = title?.querySelector('a');
+      const tools = project?.querySelector('.project-tools');
+      const content = dialog.querySelector('.lightbox__content');
+      const preview = destination ? destination.cloneNode(false) : document.createElement('div');
+      const image = new Image();
       image.src = link.href;
-      image.alt = caption;
-      const captionElement = dialog.querySelector('p');
-      const projectLink = link.closest('.project')?.querySelector('.project__caption h3 a');
-      captionElement.replaceChildren();
-      if (projectLink) {
-        const captionLink = projectLink.cloneNode(true);
-        captionLink.textContent = caption;
-        captionElement.append(captionLink);
+      image.alt = link.querySelector('img')?.alt || '';
+      const caption = document.createElement('p');
+      if (title) {
+        const name = document.createElement('strong');
+        name.textContent = title.textContent;
+        caption.append(name, ' — ', link.dataset.caption);
       } else {
-        captionElement.textContent = caption;
+        caption.textContent = link.textContent.trim();
       }
+      preview.append(image, caption);
+      content.replaceChildren(preview);
+      if (tools) content.append(tools.cloneNode(true));
       dialog.showModal();
     });
   });

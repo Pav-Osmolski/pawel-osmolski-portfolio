@@ -59,9 +59,9 @@ These check rendering, local assets and relevant routes, metadata and anchors. T
 | Legacy portfolio and remix templates | `src/legacy/` |
 | Legacy styles, scripts and artwork | `public/assets/legacy/` |
 
-The Software section contains AMPBoard, DarkOneJSP3, ReShade Effect Shader Toggler Enhanced and ERModsMerger. These entries are maintained locally, not automatically synchronised with the GitHub profile README.
+Both project grids use `project_grid()` in `src/bootstrap.php`. Edit each project’s `tools` list once to update the card and preview. The preview uses `caption` when supplied, otherwise `detail`. Use `alt` to describe the artwork.
 
-Web projects with a `url` have linked titles and linked image-preview captions. Café Crêpe has no destination URL and retains plain text. Project title and preview-caption links have no underline.
+A project’s `url` links its title and the entire preview image and caption. Omit it for standalone concepts such as Café Crêpe. Software entries are maintained locally and link to their GitHub repositories.
 
 On the modern pages, SoundCloud and YouTube embeds load only after a visitor chooses to load them. Direct media links remain available without JavaScript and after loading. Image links work without JavaScript; native dialogs add previews, Escape-to-close and focus restoration. Fonts and artwork are served locally.
 
